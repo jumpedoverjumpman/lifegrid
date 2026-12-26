@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFEGRID // TEMPORAL MATRIX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dot-grid-bg"></div>
+  <div class="scanlines"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <pre class="ascii-banner">┌─────────────────────────────────────────────────────┐
+│ [SYS.04] LIFEGRID // TEMPORAL MATRIX (4,160 WEEKS)  │
+└─────────────────────────────────────────────────────┘</pre>
+        <h1>LIFEGRID</h1>
+        <p class="subtitle">An 80-year human lifespan mapped into 4,160 discrete weekly cells. Every row represents one solar orbit; every cell represents seven days of finite runtime.</p>
+
+        <div class="controls-bar">
+          <div class="input-group">
+            <label for="dobInput">[ ORIGIN_DATE // BIRTHDATE ]</label>
+            <input type="date" id="dobInput" />
+          </div>
+          <button id="exportBtn" class="btn-primary">[ EXPORT WALLPAPER .PNG ]</button>
+          <button id="clearMilestonesBtn" class="btn-secondary">[ PURGE MILESTONES ]</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <canvas id="asciiHourglass" width="340" height="210"></canvas>
+      </div>
+    </header>
+
+    <section class="top-panels">
+      <div id="companionBox" class="card companion-card">
+        <div class="panel-tag">[ CHRONO-DAEMON // AI OBSERVER ]</div>
+        <div class="companion-inner">
+          <pre id="companionArt" class="companion-art"></pre>
+          <div class="speech-wrap">
+            <div class="speech-header">SYS_LOG &gt;</div>
+            <p id="companionSpeech" class="companion-speech"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card telemetry-card">
+        <div class="panel-tag">[ TEMPORAL TELEMETRY // REAL-TIME ]</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">WEEKS LIVED</span>
+            <span id="statLived" class="stat-val">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">WEEKS REMAINING</span>
+            <span id="statRemaining" class="stat-val">4,160</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">RUNTIME ELAPSED</span>
+            <span id="statPercent" class="stat-val">0.0%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">WEEKENDS LEFT</span>
+            <span id="statWeekends" class="stat-val">4,160</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">FULL MOONS LEFT</span>
+            <span id="statMoons" class="stat-val">990</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">HEARTBEATS (~)</span>
+            <span id="statBeats" class="stat-val">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card matrix-section">
+      <div class="matrix-toolbar">
+        <div>
+          <div class="panel-tag">[ MATRIX // 80 YEARS x 52 WEEKS ]</div>
+          <div id="hoverReadout" class="hover-readout">HOVER ANY CELL TO INSPECT TEMPORAL COORDINATES // CLICK TO STAMP MILESTONE</div>
+        </div>
+
+        <div class="brush-bar" id="brushBar">
+          <span class="brush-label">STAMP BRUSH:</span>
+          <button class="brush-btn active" data-tag="EDUCATION">[EDUCATION]</button>
+          <button class="brush-btn" data-tag="CAREER">[CAREER]</button>
+          <button class="brush-btn" data-tag="TRAVEL">[TRAVEL]</button>
+          <button class="brush-btn" data-tag="PEAK_GOAL">[PEAK_GOAL]</button>
+          <button class="brush-btn" data-tag="ERASE">[ERASE]</button>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="leg-box leg-lived"></i> LIVED</span>
+        <span><i class="leg-box leg-current"></i> CURRENT WEEK</span>
+        <span><i class="leg-box leg-milestone"></i> MILESTONE</span>
+        <span><i class="leg-box leg-future"></i> UNWRITTEN FUTURE</span>
+      </div>
+
+      <div class="grid-scroll-wrap">
+        <div id="lifeGrid" class="life-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
